@@ -1,6 +1,33 @@
 # VXLAN-EVPN-Anycast-Lab
-Sơ đồ mô hình
+## Sơ đồ mô hình
+
 <img width="1140" height="841" alt="image" src="https://github.com/user-attachments/assets/70738018-3d43-4b35-ba25-e1a68d718eec" />
+
+Tổng quan
+
+Dự án xây dựng một mạng data center theo kiến trúc Spine-Leaf bằng công nghệ VXLAN BGP EVPN trên Cisco Nexus 9000v. Mô hình giải quyết ba bài toán thường gặp trong data center:
+
+Kéo giãn L2 giữa các Leaf: host cùng VLAN ở hai Leaf khác nhau vẫn nằm chung một mạng.
+Định tuyến giữa các VLAN ngay tại Leaf gần host, không phải đi vòng qua một gateway tập trung.
+Kết nối ra ngoài qua một Border-Leaf, dùng default route và NAT.
+Hạng mục	Lựa chọn
+Nền tảng	Cisco Nexus 9000v (NX-OS) trên EVE-NG
+Kiến trúc	2 Spine, 2 Leaf, 1 Border-Leaf
+Underlay	OSPF process 1, area 0
+Overlay	VXLAN, control plane BGP EVPN
+BGP	iBGP AS 65000, hai Spine là Route Reflector
+Xử lý BUM	Ingress replication (protocol bgp), không cần multicast
+Định tuyến VLAN	Symmetric IRB với L3VNI 50000, VRF TENANT-A
+Gateway	Anycast Gateway 192.168.10.254 và 192.168.20.254
+Đường ra ngoài	Border-Leaf, default route, Router-Bien làm PAT
+Thiết bị	5 Nexus 9000v, 1 router, 5 VPCS
+Kỹ năng thể hiện
+Thiết kế và triển khai underlay L3 bằng OSPF, peering BGP qua loopback.
+Cấu hình iBGP EVPN với Route Reflector, hiểu vai trò của send-community extended và Route Target.
+Triển khai VXLAN L2VNI, L3VNI (symmetric IRB) và Anycast Gateway phân tán.
+Quảng bá default route từ Border-Leaf vào fabric qua EVPN, kết hợp PAT ở router biên.
+Kiểm tra theo từng lớp (underlay, control plane, data plane) và xử lý sự cố.
+Viết tài liệu kỹ thuật: bảng địa chỉ, giải thích từng dòng cấu hình, kế hoạch kiểm thử.
 
 | Thiết bị | IP | Gateway | Cổng nối |
 | --- | --- | --- | --- |
