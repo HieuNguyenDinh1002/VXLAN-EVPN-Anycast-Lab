@@ -668,18 +668,18 @@ write memory                                 # Lưu cấu hình trên Router-Bie
  
 Kiểm tra **từ dưới lên**: lớp nào chưa đúng thì sửa ở lớp đó rồi mới đi tiếp.
  
-| # | Lớp | Lệnh | Thiết bị | Kết quả mong đợi | Trạng thái |
+| # | Lớp | Lệnh | Thiết bị | Kết quả mong đợi |
 |---|---|---|---|---|---|
-| 1 | Underlay | `show ip ospf neighbors` | Mọi Nexus | Neighbor ở trạng thái FULL (Spine có 3, Leaf và Border-Leaf có 2) | ⬜ |
-| 2 | Underlay | `show running-config \| include "ip address"` | Mọi Nexus | Mask /30 cho uplink, /32 cho loopback | ⬜ |
-| 3 | Control plane | `show bgp l2vpn evpn summary` | Spine1, Spine2 | Cả 3 phiên Established, cột State/PfxRcd là số | ⬜ |
-| 4 | VXLAN | `show nve vni` | Leaf, Border-Leaf | VNI 10010, 10020 và 50000 ở trạng thái Up | ⬜ |
-| 5 | VXLAN | `show nve peers` | Leaf, Border-Leaf | Thấy các VTEP còn lại | ⬜ |
-| 6 | MAC | `show l2route mac all` | Leaf2 | MAC học từ xa có Prod là BGP | ⬜ |
-| 7 | VRF | `show ip route vrf TENANT-A` | Leaf1 | Có `0.0.0.0/0` qua 10.5.5.5 và các route /32 của host | ⬜ |
-| 8 | Data | VPC6 ping VPC9 | VPC6 | Thông (cùng VLAN, L2VNI 10010) | ⬜ |
-| 9 | Data | VPC7 ping VPC10 | VPC7 | Thông (cùng VLAN, L2VNI 10020) | ⬜ |
-| 10 | Data | VPC6 ping VPC10 | VPC6 | Thông (khác VLAN, L3VNI 50000) | ⬜ |
+| 1 | Underlay | `show ip ospf neighbors` | Mọi Nexus | Neighbor ở trạng thái FULL (Spine có 3, Leaf và Border-Leaf có 2) |
+| 2 | Underlay | `show running-config \| include "ip address"` | Mọi Nexus | Mask /30 cho uplink, /32 cho loopback | 
+| 3 | Control plane | `show bgp l2vpn evpn summary` | Spine1, Spine2 | Cả 3 phiên Established, cột State/PfxRcd là số | 
+| 4 | VXLAN | `show nve vni` | Leaf, Border-Leaf | VNI 10010, 10020 và 50000 ở trạng thái Up | 
+| 5 | VXLAN | `show nve peers` | Leaf, Border-Leaf | Thấy các VTEP còn lại | 
+| 6 | MAC | `show l2route mac all` | Leaf2 | MAC học từ xa có Prod là BGP | 
+| 7 | VRF | `show ip route vrf TENANT-A` | Leaf1 | Có `0.0.0.0/0` qua 10.5.5.5 và các route /32 của host | 
+| 8 | Data | VPC6 ping VPC9 | VPC6 | Thông (cùng VLAN, L2VNI 10010) | 
+| 9 | Data | VPC7 ping VPC10 | VPC7 | Thông (cùng VLAN, L2VNI 10020) | 
+| 10 | Data | VPC6 ping VPC10 | VPC6 | Thông (khác VLAN, L3VNI 50000) | 
 | 11 | Ra ngoài | VPC6 ping 113.0.12.2 | VPC6 | Thông | ⬜ |
-| 12 | NAT | `show ip nat translations` | Router-Bien | Có bản ghi dịch từ 192.168.x.x | ⬜ |
-| 13 | Dự phòng | Tắt Spine1 khi đang ping | Spine1 | Ping vẫn thông qua Spine2 (ECMP) | ⬜ |
+| 12 | NAT | `show ip nat translations` | Router-Bien | Có bản ghi dịch từ 192.168.x.x | 
+| 13 | Dự phòng | Tắt Spine1 khi đang ping | Spine1 | Ping vẫn thông qua Spine2 (ECMP) | 
