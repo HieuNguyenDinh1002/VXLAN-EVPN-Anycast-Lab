@@ -668,3 +668,22 @@ Kiểm tra **từ dưới lên**: lớp nào chưa đúng thì sửa ở lớp �
 | 11 | Ra ngoài | VPC6 ping 113.0.12.2 | VPC6 | Thông | 
 | 12 | NAT | `show ip nat translations` | Router-Bien | Có bản ghi dịch từ 192.168.x.x | 
 | 13 | Dự phòng | Tắt Spine1 khi đang ping | Spine1 | Ping vẫn thông qua Spine2 (ECMP) | 
+
+## Lỗi thường gặp
+ 
+| Triệu chứng | Nguyên nhân hay gặp | Cách xử lý |
+|---|---|---|
+| BGP ở trạng thái Idle hoặc Active | OSPF chưa thông tới loopback của peer, hoặc thiếu `update-source loopback0` | Kiểm tra `show ip ospf neighbors`, ping giữa hai loopback |
+| Các VNI đều Down | Quên `no shutdown` ở `interface nve1`, hoặc thiếu `feature nv overlay` / `feature vn-segment-vlan-based` | Kiểm tra `show nve vni` và cấu hình `nve1` |
+| Leaf không nhận route EVPN của nhau | Thiếu `send-community extended` ở một phía | Kiểm tra neighbor trên cả Spine lẫn Leaf |
+| Cùng VLAN không ping được | Thiếu `member vni` hoặc `ingress-replication`, hoặc `vn-segment` hai Leaf khác nhau | Đối chiếu `show nve vni` và `show running-config vlan` |
+| Cùng VLAN thông, khác VLAN không | Thiếu L3VNI: `vni 50000` trong VRF, `ip forward` ở `Vlan50`, hoặc `associate-vrf` | Kiểm tra `show nve vni` có dòng L3 [TENANT-A] |
+| Mất IP sau khi đổi VRF của SVI | `vrf member` xóa IP trên interface | Gõ `vrf member` trước `ip address` |
+| Leaf không có default route | Thiếu `redistribute static` hoặc `default-information originate` ở Border-Leaf | Kiểm tra `show ip route vrf TENANT-A` trên Border-Leaf; một số phiên bản NX-OS cần thêm `advertise l2vpn evpn` trong `address-family ipv4 unicast` của VRF |
+| Fabric thông nhưng không ra Internet | Router-Bien thiếu route `192.168.0.0/16` hoặc `ip nat inside/outside` sai cổng | Kiểm tra `show ip nat translations` |
+| Báo lỗi khi dán cấu hình | Chú thích cuối dòng chưa được bỏ | Dùng lệnh `sed` ở phần Cấu hình chi tiết |
+
+## Tác giả
+ 
+- **Họ tên:** Nguyễn Đình Hiếu
+- **Email:** hieu.nguyendinh1002@gmail.com
