@@ -651,21 +651,6 @@ save
 
 ## 8. Kiểm tra
 
-```
-show ip ospf neighbors                       # Phải thấy neighbor ở trạng thái FULL
-show running-config | include "ip address"   # Soát mask: /30 cho uplink, /32 cho loopback
-show bgp l2vpn evpn summary                  # Các phiên BGP phải Established
-show nve vni                                 # 10010, 10020, 50000 phải Up
-show nve peers                               # Thấy các VTEP khác
-show ip route vrf TENANT-A                   # Leaf phải có 0.0.0.0/0 qua 10.5.5.5
-show l2route mac all                         # MAC học từ xa có Prod là BGP
-show ip nat translations                     # Trên Router-Bien: xem bảng NAT
-copy running-config startup-config           # Lưu cấu hình trên N9K
-write memory                                 # Lưu cấu hình trên Router-Bien
-```
-
-## Kiểm tra và kết quả
- 
 Kiểm tra **từ dưới lên**: lớp nào chưa đúng thì sửa ở lớp đó rồi mới đi tiếp.
  
 | # | Lớp | Lệnh | Thiết bị | Kết quả mong đợi |
